@@ -1,0 +1,44 @@
+id: tiktok-ads
+name: TikTok Ads
+category: Quảng cáo
+category_key: ads
+description: >-
+  MCP chính chủ của TikTok Ads (TikTok API for Business): xem tài khoản quảng cáo, chiến dịch, nhóm quảng cáo,
+  quảng cáo, báo cáo hiệu quả, và tạo hoặc chỉnh quảng cáo khi được cấp quyền. Bấm Kết nối rồi đăng nhập
+  TikTok for Business, không cần tạo app hay dán key.
+status: beta
+transport: http
+url: https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer
+auth:
+  type: oauth
+  fields: []
+  guide: |-
+    Bấm Kết nối, đăng nhập tài khoản TikTok for Business rồi chọn tài khoản quảng cáo cho phép app truy cập ngay trên trang của TikTok.
+
+    App tự đăng ký theo chuẩn OAuth của MCP, không cần tạo app developer hay dán API key.
+    Đây là bản "layer" của TikTok: khoảng 40 công cụ chính được nạp sẵn, các công cụ còn lại tìm khi cần, nên nhẹ hơn bản nạp đủ ~400 công cụ.
+
+    Muốn đổi tài khoản quảng cáo được phép thì bấm Kết nối lại và chọn lại.
+tool_meta:
+  danger:
+    - "*create*"
+    - "*update*"
+    - "*delete*"
+    - "*remove*"
+    - "*pause*"
+    - "*enable*"
+    - "*disable*"
+    - "*publish*"
+    - "*submit*"
+    - "*upload*"
+    - "*copy*"
+    - "*duplicate*"
+    - "*execute*"
+    - "*call*"
+default_perm: readonly
+risk: |-
+  Ở mức Toàn quyền, app tạo, sửa, bật, tắt chiến dịch và đổi ngân sách THẬT trên tài khoản quảng cáo TikTok. Đổi ngân sách hay bật chiến dịch là tiêu tiền thật ngay.
+
+  Mức Chỉ đọc: chỉ xem chiến dịch và báo cáo. Nên giữ mức này cho tới khi đã quen cách app làm việc.
+
+  Công cụ có tên chứa create, update, delete, pause, enable, disable, publish, upload, copy hoặc execute bị coi là nguy hiểm và bị chặn ở mức Chỉ đọc.

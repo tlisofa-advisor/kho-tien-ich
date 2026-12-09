@@ -2,6 +2,84 @@
   "format": "javis-pack-index",
   "format_version": 1,
   "updated": "2026-12-09",
-  "store": {"name": "Kho tiện ích", "url": "https://github.com/tlisofa-advisor/kho-tien-ich"},
-  "packs": []
+  "store": {
+    "name": "Kho tiện ích",
+    "url": "https://github.com/tlisofa-advisor/kho-tien-ich"
+  },
+  "packs": [
+    {
+      "id": "kho.n8n",
+      "name": {
+        "vi": "n8n",
+        "en": "n8n"
+      },
+      "description": {
+        "vi": "Nối vào máy chủ MCP chính chủ của n8n (Instance-level MCP): tìm, xem, chạy và dựng workflow n8n ngay trong chat.",
+        "en": "Connects to n8n's official instance-level MCP server: search, inspect, run and build n8n workflows from chat."
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Vu Duc Tuan"
+      },
+      "kind": "connector",
+      "category": "automation",
+      "category_label": {
+        "vi": "Tự động hoá",
+        "en": "Automation"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-12-09",
+      "download": {
+        "url": "dist/kho.n8n-1.0.0.zip",
+        "sha256": "03e8d1b0724827718a554aea148718fee81434a1a967ecdd9e94588042c8646a",
+        "size": 2267
+      },
+      "listing": {
+        "price": {
+          "amount": 0,
+          "currency": "VND",
+          "model": "free"
+        },
+        "purchase_url": ""
+      }
+    },
+    {
+      "id": "kho.tiktok-ads",
+      "name": {
+        "vi": "TikTok Ads",
+        "en": "TikTok Ads"
+      },
+      "description": {
+        "vi": "Nối vào máy chủ MCP chính chủ của TikTok Ads: xem chiến dịch, nhóm quảng cáo, báo cáo hiệu quả và quản lý quảng cáo TikTok. Đăng nhập bằng tài khoản TikTok for Business, không cần API key.",
+        "en": "Connects to TikTok's official TikTok Ads MCP server: campaigns, ad groups, performance reports and ad management. Sign in with a TikTok for Business account, no API key."
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Vu Duc Tuan"
+      },
+      "kind": "connector",
+      "category": "ads",
+      "category_label": {
+        "vi": "Quảng cáo",
+        "en": "Ads"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-12-09",
+      "download": {
+        "url": "dist/kho.tiktok-ads-1.0.0.zip",
+        "sha256": "85b81f5b5998c2ea07db493f91cdc3f392d4eb3c96aaee0c3b0f75298e9a3f12",
+        "size": 1824
+      },
+      "listing": {
+        "price": {
+          "amount": 0,
+          "currency": "VND",
+          "model": "free"
+        },
+        "purchase_url": ""
+      }
+    }
+  ]
 }

@@ -1,0 +1,77 @@
+id: n8n
+name: n8n
+category: Tự động hoá
+category_key: automation
+description: >-
+  MCP chính chủ của n8n (Instance-level MCP): tìm workflow, xem chi tiết và lịch sử chạy, chạy workflow,
+  dựng hoặc sửa workflow mới. Chỉ những workflow anh đã bật "Available in MCP" trong n8n mới đọc và chạy được.
+status: beta
+transport: http
+url_template: "{base_url}/mcp-server/http"
+auth:
+  type: apikey
+  fields:
+    - key: base_url
+      label: Địa chỉ n8n
+      placeholder: "Ví dụ: https://n8n.congty.vn hoặc https://ten.app.n8n.cloud"
+      url_base: true
+    - key: token
+      label: MCP Access Token (n8n)
+      placeholder: Dán token lấy ở tab API key trong n8n
+      header: "Authorization: Bearer {token}"
+  guide: |-
+    Làm 1 lần, cần quyền owner hoặc admin của n8n (bản 2.33 trở lên):
+    1. Trong n8n mở Settings > Instance-level MCP, bật MCP access.
+    2. Bấm Connection details > Connect, chọn tab API key, sao chép token (chỉ hiện đủ một lần).
+    3. Dán địa chỉ n8n (chỉ phần tên miền) và token vào đây, bấm Kết nối.
+    4. Trong n8n, bật "Available in MCP" ở phần Settings của từng workflow muốn cho dùng.
+
+    Lưu ý:
+    - Tạo token mới trong n8n là token cũ mất hiệu lực ngay, nhớ dán lại ở đây.
+    - Máy chủ n8n phải truy cập được từ máy đang chạy app. Nếu n8n nằm sau reverse proxy, proxy không được bỏ các header MCP-Protocol-Version, Mcp-Method, Mcp-Name.
+    - Chạy workflow qua MCP chỉ nhận trigger Webhook, Chat, Form, Schedule; workflow phải đã publish.
+    Tài liệu chính chủ: docs.n8n.io/connect/connect-to-n8n-mcp-server
+tool_meta:
+  read:
+    - search_workflows
+    - get_workflow_details
+    - get_workflow_execution
+    - search_workflow_executions
+    - get_workflow_history
+    - get_workflow_version
+    - get_workflow_versions_diff
+    - list_workflow_tags
+    - search_projects
+    - search_folders
+    - list_credentials
+    - get_instance_context
+    - get_instance_activity
+    - expand_instance_activity
+    - get_node_usage
+    - get_workflow_sdk_reference
+    - search_nodes
+    - get_node_types
+    - get_workflow_best_practices
+    - explore_node_resources
+    - validate_workflow
+    - validate_node_config
+  write:
+    - create_workflow_from_code
+    - update_workflow
+    - update_credential_description
+    - prepare_workflow_pin_data
+  danger:
+    - execute_workflow
+    - test_workflow
+    - publish_workflow
+    - unpublish_workflow
+    - restore_workflow_version
+default_perm: readonly
+risk: |-
+  execute_workflow chạy workflow THẬT: workflow gửi mail, tạo đơn, gọi API ngoài thì những việc đó xảy ra thật.
+  publish, unpublish, restore và update làm đổi workflow đang chạy trên n8n.
+
+  Mức Chỉ đọc: chỉ tìm và xem workflow, lịch sử chạy. Mức Ghi nháp: thêm tạo và sửa bản nháp workflow.
+  Mức Toàn quyền: chạy và publish workflow.
+
+  Token gắn với tài khoản n8n của người tạo, nên app thấy đúng những gì tài khoản đó thấy.

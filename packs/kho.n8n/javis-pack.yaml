@@ -1,0 +1,26 @@
+format: javis-pack
+spec: 1
+id: kho.n8n
+version: 1.0.0
+name: {vi: "n8n", en: "n8n"}
+description:
+  vi: "Nối vào máy chủ MCP chính chủ của n8n (Instance-level MCP): tìm, xem, chạy và dựng workflow n8n ngay trong chat."
+  en: "Connects to n8n's official instance-level MCP server: search, inspect, run and build n8n workflows from chat."
+author: {name: "Vu Duc Tuan"}
+license: Proprietary
+category: automation
+category_label: {vi: "Tự động hoá", en: "Automation"}
+compat: {app: ">=0.703.0"}
+permissions:
+  code: false
+  network: ["your n8n instance (the address you enter)"]
+  filesystem: none
+provides:
+  connectors: [connectors/n8n.yaml]
+  plugins: []
+update: {channel: manual, source: ""}
+signature: {}
+listing:
+  price: {amount: 0, currency: VND, model: free}
+  purchase_url: ""
+  entitlement: {required: false, check_url: ""}

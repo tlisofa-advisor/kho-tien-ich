@@ -1,0 +1,26 @@
+format: javis-pack
+spec: 1
+id: kho.tiktok-ads
+version: 1.0.0
+name: {vi: "TikTok Ads", en: "TikTok Ads"}
+description:
+  vi: "Nối vào máy chủ MCP chính chủ của TikTok Ads: xem chiến dịch, nhóm quảng cáo, báo cáo hiệu quả và quản lý quảng cáo TikTok. Đăng nhập bằng tài khoản TikTok for Business, không cần API key."
+  en: "Connects to TikTok's official TikTok Ads MCP server: campaigns, ad groups, performance reports and ad management. Sign in with a TikTok for Business account, no API key."
+author: {name: "Vu Duc Tuan"}
+license: Proprietary
+category: ads
+category_label: {vi: "Quảng cáo", en: "Ads"}
+compat: {app: ">=0.703.0"}
+permissions:
+  code: false
+  network: ["business-api.tiktok.com"]
+  filesystem: none
+provides:
+  connectors: [connectors/tiktok-ads.yaml]
+  plugins: []
+update: {channel: manual, source: ""}
+signature: {}
+listing:
+  price: {amount: 0, currency: VND, model: free}
+  purchase_url: ""
+  entitlement: {required: false, check_url: ""}
