@@ -1,0 +1,53 @@
+id: erp-tli
+name: ERP TLI
+category: ERP
+category_key: erp
+description: >-
+  ERP TLISOFA trên NocoBase, qua máy chủ MCP có sẵn của NocoBase (plugin-mcp-server): liệt kê, xem và tổng hợp
+  bản ghi (đơn hàng, công nợ, tồn kho, dự án, sản xuất, công việc). Quyền thật nằm ở vai của API key trong ERP:
+  app chỉ thấy đúng những bảng và trường vai đó được xem.
+status: beta
+transport: http
+url_template: "{base_url}/api/mcp"
+auth:
+  type: apikey
+  fields:
+    - key: base_url
+      label: Địa chỉ ERP
+      placeholder: "Ví dụ: https://erp.congty.vn (bản thử trên máy: http://127.0.0.1:13010)"
+      url_base: true
+    - key: api_key
+      label: API key (NocoBase)
+      placeholder: Dán API key của người dùng tro-ly-app
+      header: "Authorization: Bearer {api_key}"
+  guide: |-
+    Làm 1 lần trong ERP (cần quyền quản trị):
+    1. Tạo vai chỉ đọc cho app (ví dụ ai_chi_doc): chỉ quyền xem trên các bảng cần hỏi, không tạo, sửa, xoá.
+       Không cho xem lương, CCCD, giá vốn, giá mua, các bảng giá, số tài khoản và thông tin khách chi tiết.
+    2. Tạo người dùng riêng cho app (ví dụ tro-ly-app), chỉ gán đúng vai đó.
+    3. Đăng nhập bằng người dùng đó, vào Cài đặt > API keys, tạo key. Key mang đúng quyền của vai.
+    4. Dán địa chỉ ERP (chỉ phần tên miền) và key vào đây, bấm Kết nối.
+
+    App chỉ mở 3 công cụ đọc của NocoBase (resource_list, resource_get, resource_query) và xoá tham số
+    appends khỏi mọi lời gọi: appends nạp bản ghi liên quan mà quyền của vai không kiểm, nên có thể lộ
+    email, số điện thoại của người dùng hoặc khách. App không gửi header x-mcp-packages, nên không có
+    công cụ sửa workflow, vai trò hay cấu trúc bảng.
+    Tài liệu chính chủ: nocode.docs.nocobase.com/ai/mcp
+only_tools:
+  - resource_list
+  - resource_get
+  - resource_query
+strip_args:
+  - appends
+tool_meta:
+  read:
+    - resource_list
+    - resource_get
+    - resource_query
+default_perm: readonly
+risk: |-
+  Kết nối này chỉ ĐỌC: app chỉ mở 3 công cụ đọc, kể cả ở mức Toàn quyền. Lớp chặn thứ hai là vai của
+  API key trong ERP. Không dùng key của tài khoản quản trị cho kết nối này.
+
+  Dữ liệu app đọc được sẽ đi qua mô hình AI đang dùng (có thể ở nước ngoài). Đừng mở cho vai này
+  những bảng mà quy định công ty không cho gửi ra ngoài.

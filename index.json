@@ -8,6 +8,43 @@
   },
   "packs": [
     {
+      "id": "kho.erp-tli",
+      "name": {
+        "vi": "ERP TLI",
+        "en": "TLI ERP"
+      },
+      "description": {
+        "vi": "Nối vào ERP TLISOFA (NocoBase) qua máy chủ MCP có sẵn của NocoBase: hỏi đơn hàng, công nợ, tồn kho, tiến độ dự án và sản xuất bằng số thật. App chỉ thấy đúng những bảng mà vai của API key được phép xem.",
+        "en": "Connects to the TLISOFA ERP (NocoBase) through NocoBase's built-in MCP server: orders, receivables, stock, project and production progress from live data. The app sees only what the API key's role may see."
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Vu Duc Tuan"
+      },
+      "kind": "connector",
+      "category": "erp",
+      "category_label": {
+        "vi": "ERP",
+        "en": "ERP"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-12-09",
+      "download": {
+        "url": "dist/kho.erp-tli-1.0.0.zip",
+        "sha256": "078ead4087fe1e846b6078b034e3c25db2ea5ecd1ea616eee569cf8acec39aea",
+        "size": 2280
+      },
+      "listing": {
+        "price": {
+          "amount": 0,
+          "currency": "VND",
+          "model": "free"
+        },
+        "purchase_url": ""
+      }
+    },
+    {
       "id": "kho.n8n",
       "name": {
         "vi": "n8n",
